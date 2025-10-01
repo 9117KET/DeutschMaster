@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeutschMaster - Your AI German Learning Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header Section -->
+      <header class="header">
+        <div class="header-content">
+          <h1 class="app-title">🇩🇪 DeutschMaster</h1>
+          <div class="user-progress">
+            <div class="level-indicator">
+              <span class="level-label">Level</span>
+              <span class="level-number" id="currentLevel">1</span>
+            </div>
+            <div class="xp-bar">
+              <div class="xp-progress" id="xpProgress" style="width: 0%"></div>
+            </div>
+            <span class="xp-text" id="xpText">0/100 XP</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Practice Mode Selection -->
+        <section class="mode-selection" id="modeSelection">
+          <h2>Choose Your Practice Mode</h2>
+          <div class="mode-cards">
+            <div class="mode-card" data-mode="conversation">
+              <div class="mode-icon">💬</div>
+              <h3>Conversation Practice</h3>
+              <p>Have natural conversations in German with AI feedback</p>
+            </div>
+            <div class="mode-card" data-mode="pronunciation">
+              <div class="mode-icon">🎤</div>
+              <h3>Pronunciation Training</h3>
+              <p>Practice specific German sounds and words</p>
+            </div>
+            <div class="mode-card" data-mode="grammar">
+              <div class="mode-icon">📚</div>
+              <h3>Grammar Check</h3>
+              <p>Get instant feedback on your German grammar</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Practice Interface -->
+        <section
+          class="practice-interface"
+          id="practiceInterface"
+          style="display: none"
+        >
+          <div class="practice-header">
+            <button class="back-button" id="backButton">← Back to Modes</button>
+            <h2 id="practiceTitle">Conversation Practice</h2>
+          </div>
+
+          <!-- Conversation Mode -->
+          <div class="conversation-mode" id="conversationMode">
+            <div class="conversation-area">
+              <div class="messages-container" id="messagesContainer">
+                <div class="message bot-message">
+                  <div class="message-content">
+                    Hallo! Wie geht es dir heute? (Hello! How are you today?)
+                  </div>
+                  <div class="message-time">Just now</div>
+                </div>
+              </div>
+
+              <div class="input-area">
+                <div class="speech-controls">
+                  <button class="mic-button" id="micButton">
+                    <span class="mic-icon">🎤</span>
+                    <span class="mic-text">Hold to Speak</span>
+                  </button>
+                  <div class="speech-status" id="speechStatus">
+                    Ready to listen...
+                  </div>
+                </div>
+
+                <div class="text-input-area">
+                  <textarea
+                    id="textInput"
+                    placeholder="Type your response in German here..."
+                    rows="3"
+                  ></textarea>
+                  <button class="send-button" id="sendButton">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pronunciation Mode -->
+          <div
+            class="pronunciation-mode"
+            id="pronunciationMode"
+            style="display: none"
+          >
+            <div class="pronunciation-area">
+              <div class="word-display">
+                <h3 id="currentWord">Hallo</h3>
+                <p class="word-meaning">Hello</p>
+                <button class="play-pronunciation" id="playPronunciation">
+                  🔊 Play Native
+                </button>
+              </div>
+
+              <div class="pronunciation-practice">
+                <button class="practice-mic-button" id="practiceMicButton">
+                  <span class="mic-icon">🎤</span>
+                  <span class="mic-text">Practice This Word</span>
+                </button>
+                <div class="pronunciation-feedback" id="pronunciationFeedback">
+                  Click the microphone to practice pronunciation
+                </div>
+              </div>
+
+              <div class="word-navigation">
+                <button class="nav-button" id="prevWord">← Previous</button>
+                <button class="nav-button" id="nextWord">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grammar Mode -->
+          <div class="grammar-mode" id="grammarMode" style="display: none">
+            <div class="grammar-area">
+              <div class="grammar-exercise">
+                <h3>Grammar Exercise</h3>
+                <p class="exercise-instruction">
+                  Complete the sentence with the correct article:
+                </p>
+                <div class="sentence-exercise">
+                  <span>Ich gehe zu</span>
+                  <select id="articleSelect">
+                    <option value="">Choose...</option>
+                    <option value="der">der</option>
+                    <option value="die">die</option>
+                    <option value="das">das</option>
+                  </select>
+                  <span>Schule.</span>
+                </div>
+                <button class="check-answer" id="checkAnswer">
+                  Check Answer
+                </button>
+                <div class="grammar-feedback" id="grammarFeedback"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feedback Panel -->
+        <aside class="feedback-panel" id="feedbackPanel">
+          <h3>Learning Feedback</h3>
+          <div class="feedback-content" id="feedbackContent">
+            <div class="feedback-item">
+              <span class="feedback-label">Accuracy:</span>
+              <span class="feedback-value" id="accuracyScore">--</span>
+            </div>
+            <div class="feedback-item">
+              <span class="feedback-label">Fluency:</span>
+              <span class="feedback-value" id="fluencyScore">--</span>
+            </div>
+            <div class="feedback-item">
+              <span class="feedback-label">Streak:</span>
+              <span class="feedback-value" id="streakCount">0 days</span>
+            </div>
+          </div>
+
+          <div class="achievements">
+            <h4>Achievements</h4>
+            <div class="achievement-list" id="achievementList">
+              <div class="achievement locked">
+                <span class="achievement-icon">🏆</span>
+                <span class="achievement-text">First Conversation</span>
+              </div>
+              <div class="achievement locked">
+                <span class="achievement-icon">🎯</span>
+                <span class="achievement-text">Perfect Pronunciation</span>
+              </div>
+              <div class="achievement locked">
+                <span class="achievement-icon">📈</span>
+                <span class="achievement-text">Week Streak</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
